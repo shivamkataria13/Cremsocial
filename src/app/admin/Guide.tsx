@@ -83,7 +83,7 @@ export function Guide() {
             <span className={code}>**important**</span> — bold text.
           </li>
           <li>
-            <span className={code}>[link text](/seo-service-brampton)</span> — a link.
+            <span className={code}>[link text](/seo-services-brampton)</span> — a link.
           </li>
         </ul>
       </div>
@@ -108,7 +108,7 @@ export function Guide() {
         </ul>
         <p className="mt-4 text-sm text-slate-500">
           Pages you can link to: <span className={code}>/</span> <span className={code}>/services</span>{" "}
-          <span className={code}>/seo-service-brampton</span> <span className={code}>/ppc-ads-agency-brampton</span> <span className={code}>/social-media-marketing-agency-brampton</span>{" "}
+          <span className={code}>/seo-services-brampton</span> <span className={code}>/ppc-ads-agency-brampton</span> <span className={code}>/social-media-marketing-agency-brampton</span>{" "}
           <span className={code}>/google-maps-seo-brampton</span> <span className={code}>/shadow-operating</span>{" "}
           <span className={code}>/about</span> <span className={code}>/contact</span> <span className={code}>/blog</span>.
           Links to other websites still work and open normally.

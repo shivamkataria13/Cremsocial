@@ -5,6 +5,62 @@ All notable changes to the Cremsocial site. Newest first.
 Dates are the day the change was made. Blog entries list the post's own publish
 date where it differs.
 
+## 2026-12-03
+
+Applied `Website Improvement Suggestion for Crem Social.docx`.
+
+### Added
+
+- **Hero dashboard graphic** (item 2). A marketing dashboard showing leads,
+  calls, conversions, traffic and ROI sits beside the "Marketing That Actually
+  Works" headline on desktop and below it on mobile. It is labelled "Sample
+  dashboard for illustration", since its numbers are not a real client's. The
+  intro animation reserves the same space, so the headline still lands in the
+  same spot when the intro hands over to the page.
+- **Live Google reviews** (items 3 and 10). The reviews section now loads the
+  overall Google rating, the review count and the latest reviews (name, stars,
+  date) from Cremsocial's Google Business Profile through the Places API, cached
+  for a day per visitor. It has "Leave a review on Google" and "See all reviews
+  on Google" buttons. It needs two Vercel environment variables:
+  `VITE_GOOGLE_PLACES_API_KEY` and `VITE_GOOGLE_PLACE_ID`. Until they are set,
+  the section shows only the Google buttons.
+
+### Changed
+
+- **SEO page rewritten for "SEO services Brampton"** (item 9). It had been
+  written about Google Business Profile. All 14 sections follow the doc's plan:
+  the new H1, the audit banner, the intro, the "why it matters" section, the
+  stats bar without the unsourced 50+ and 2x figures, six SEO service cards, the
+  4-to-12-month timeline, the "Why Choose Cremsocial" section, 8 new FAQs with
+  FAQPage schema, an audit form that asks for the website URL, and the final
+  CTA. The new meta title and description are applied. "Google Business
+  Profile" in the services grid and in FAQ 5 links to the maps page, and "paid
+  ads" links to the Ads page.
+- **SEO page URL**: `/seo-service-brampton` → `/seo-services-brampton`, with a
+  301 redirect from the old URL in `vercel.json`. `/seo` now redirects straight
+  to the new URL. Every reference was updated: routes, nav, footer, home,
+  services, blog posts and sources, sitemap (`lastmod` bumped), breadcrumb
+  schema and the admin Guide.
+- **Footer expanded** (item 4). It now has a company description, the
+  business address (linked to Google Maps), the email and phone, a "Book a
+  Free Call" button and a services column.
+
+### Removed
+
+- The six placeholder testimonials (items 3 and 10). The live Google feed
+  replaces them.
+- The animated scroll indicator at the bottom of the home hero (item 8).
+- The LinkedIn and Facebook footer icons, which went to profiles that were
+  never confirmed (item 11). They were also removed from the `sameAs` schema.
+  Instagram stays, and it opens in a new tab.
+
+### Waiting on the client
+
+- Items 1, 5, 6 and 7 (real photography, the trust/featured section, the
+  results-led redesign with sourced stats, and the case studies page) need
+  material from Cremsocial: photos, results, credentials, client permission.
+- The real LinkedIn and Facebook URLs, if those profiles exist.
+
 ## 2026-09-18
 
 ### Added

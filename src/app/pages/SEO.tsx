@@ -1,52 +1,72 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import { Meta } from "../components/Meta";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, Send, CheckCircle } from "lucide-react";
 
-const faqs = [
+const PAGE_URL = "https://www.cremsocial.com/seo-services-brampton";
+const GBP_PATH = "/google-maps-seo-brampton";
+const ADS_PATH = "/ppc-ads-agency-brampton";
+
+// `link` turns the first occurrence of its text into an internal link on the page;
+// the FAQ schema keeps the plain answer.
+type Faq = { question: string; answer: string; link?: { text: string; to: string } };
+
+const faqs: Faq[] = [
   {
-    question: "What is a Google Business Profile and why do I need one?",
-    answer: "It is your free business listing that appears in Google Search and Maps, showing your hours, reviews, photos, and location. It is often the first thing local customers see, which makes Google Business Profile optimization essential for getting found and chosen."
+    question: "What is SEO and how does it help my business?",
+    answer:
+      "SEO (search engine optimization) is the work that helps your website show up when people search Google for what you sell. Better rankings bring more visitors who are already looking for you, and more of those visitors turn into calls, bookings and sales.",
   },
   {
-    question: "How do I rank higher in the Google Maps results?",
-    answer: "Google maps seo depends on factors like the completeness and consistency of your information, your categories, your reviews, and your activity. Our gmb seo services optimize all of these to help you appear higher in local searches."
+    question: "What do your SEO services in Brampton include?",
+    answer:
+      "Our SEO services Brampton businesses use cover a technical audit and fixes, keyword research, on-page optimization, local SEO, content that ranks, link building and clear monthly reporting. We start with a free audit and only recommend the work your website actually needs.",
   },
   {
-    question: "Do you offer Google Business Profile setup for a new business?",
-    answer: "Yes. We handle full Google Business Profile setup for new businesses and cleanup for existing ones, making sure every detail is accurate and optimized from the start."
+    question: "How long does SEO take to show results?",
+    answer:
+      "Google says SEO usually takes four months to a year to show its full effect. Some quick wins, such as fixing technical errors or improving page titles, can move faster, but SEO is a long-term investment that keeps paying off once rankings build.",
   },
   {
-    question: "How important are reviews for my profile?",
-    answer: "Very important. Reviews influence both how customers perceive you and how you rank locally. A steady flow of genuine reviews, handled well, is one of the strongest things you can do for your profile."
+    question: "How much do SEO services cost?",
+    answer:
+      "It depends on your goals, your competition and the state of your website. We offer affordable SEO plans for Brampton small businesses and give you a clear quote after the free audit, with no long contracts or hidden fees.",
   },
   {
-    question: "How is this different from regular local SEO services?",
-    answer: "Google Business Profile management focuses on your listing, while broader local SEO services cover your whole local presence. As a local SEO company, we connect both so your website and profile reinforce each other."
+    question: "What is the difference between SEO and local SEO?",
+    answer:
+      "SEO helps your website rank in Google search results. Local SEO focuses on searches with a location, like \"near me\" or \"in Brampton\", and includes your Google Business Profile, local citations and reviews. Most local businesses need both working together.",
+    link: { text: "Google Business Profile", to: GBP_PATH },
   },
   {
-    question: "Can you fix a profile that is suspended or has wrong information?",
-    answer: "Yes. We help correct inaccurate details, clean up inconsistencies, and work through profile issues so your listing is accurate and trusted again."
+    question: "Can you guarantee a #1 ranking on Google?",
+    answer:
+      "No, and you should be careful of anyone who does. Google controls its rankings and no agency can promise a position. What we can promise is honest work on the things that move rankings, and reporting that shows you exactly what is changing.",
   },
   {
-    question: "How long until I see results from profile optimization?",
-    answer: "Local visibility builds steadily over weeks and months. Some improvements show up quickly, while the biggest gains come from consistency, especially with reviews and regular activity."
+    question: "Do I need SEO if I already run Google Ads?",
+    answer:
+      "Ads stop bringing traffic the moment you stop paying. SEO builds traffic that keeps coming without paying per click. Many businesses use both: ads for quick leads while SEO builds, then SEO to lower the cost of each lead over time.",
   },
   {
-    question: "Do I need a website to benefit from a Google Business Profile?",
-    answer: "No. Many customers call or visit directly from your profile without ever opening a website. That said, a profile and a website work even better together."
-  }
+    question: "How will I know if the SEO is working?",
+    answer:
+      "We track your rankings, website traffic, calls and form leads, and send you a plain-English report every month. You will always know what we did, what changed and what we are working on next.",
+  },
 ];
 
 const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "SEO Services in Brampton",
-    "description": "Looking for SEO services in Brampton, Ontario? Cremsocial helps businesses improve Google rankings, attract traffic, & generate more leads with proven SEO strategies.",
-    "provider": { "@type": "Organization", "name": "Crem Social", "url": "https://www.cremsocial.com" },
-    "url": "https://www.cremsocial.com/seo-service-brampton",
-    "areaServed": "CA"
+    "name": "SEO Services Brampton",
+    "serviceType": "Search engine optimization",
+    "description":
+      "SEO services Brampton businesses can measure: technical fixes, content, local SEO and clear reporting from Cremsocial. Get your free SEO audit today.",
+    "provider": { "@type": "Organization", "name": "Cremsocial", "url": "https://www.cremsocial.com" },
+    "url": PAGE_URL,
+    "areaServed": { "@type": "City", "name": "Brampton" },
   },
   {
     "@context": "https://schema.org",
@@ -54,52 +74,70 @@ const schema = [
     "mainEntity": faqs.map((f) => ({
       "@type": "Question",
       "name": f.question,
-      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
-    }))
-  }
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+    })),
+  },
 ];
 
-const gbpServices = [
+const linkClass = "text-indigo-600 underline underline-offset-2 hover:text-indigo-800";
+
+// Renders `text` with the first occurrence of `link.text` as a router link.
+function withLink(text: string, link?: { text: string; to: string }): ReactNode {
+  const at = link ? text.indexOf(link.text) : -1;
+  if (!link || at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <Link to={link.to} className={linkClass}>
+        {link.text}
+      </Link>
+      {text.slice(at + link.text.length)}
+    </>
+  );
+}
+
+const seoServices = [
   {
-    title: "Profile Setup and Cleanup",
-    body: "Whether you need a fresh Google Business Profile setup or a cleanup of an existing one, we make sure every detail is filled in correctly: your name, categories, services, hours, service areas, and contact information. Search engines reward complete, consistent profiles, and customers trust them more.",
-    accent: "from-indigo-500 to-violet-500"
+    title: "SEO Audit and Technical Fixes",
+    body: "We start by finding what is holding your website back: slow pages, broken links, indexing problems, missing tags and mobile issues. Then we fix them, so Google can crawl, understand and rank your site properly.",
+    accent: "from-indigo-500 to-violet-500",
   },
   {
-    title: "Local Ranking and Google Maps SEO",
-    body: "Our google my business seo and gmb seo services optimize the signals that influence where you appear in the local map pack, including categories, descriptions, and the consistency of your information across the web. The higher you rank in local search engine optimization, the more customers find you first.",
-    accent: "from-violet-500 to-fuchsia-500"
+    title: "Keyword Research and On-Page SEO",
+    body: "We find the searches your Brampton customers actually type, then optimize your pages around them: titles, headings, content, internal links and meta descriptions that earn the click.",
+    accent: "from-violet-500 to-fuchsia-500",
   },
   {
-    title: "Photos and Posts That Convert",
-    body: "Profiles with strong photos and regular posts get more attention and more clicks. We help you present your business in its best light and keep the profile active, which signals to Google that you are open and engaged.",
-    accent: "from-fuchsia-500 to-pink-500"
+    title: "Local SEO and Google Business Profile",
+    body: "For \"near me\" and \"in Brampton\" searches, your website and your Google Business Profile have to work together. We align your listings, citations and location pages so you show up in both search results and the map pack.",
+    accent: "from-fuchsia-500 to-pink-500",
+    link: { text: "Google Business Profile", to: GBP_PATH },
   },
   {
-    title: "Review Strategy and Management",
-    body: "Reviews are one of the biggest factors in whether someone chooses you. We help you build a steady flow of genuine reviews and respond to them properly, which boosts both trust and ranking.",
-    accent: "from-indigo-500 to-blue-500"
+    title: "Content That Ranks and Converts",
+    body: "We write and improve service pages and blog posts that answer real customer questions, rank for the right keywords and guide readers toward calling or booking.",
+    accent: "from-indigo-500 to-blue-500",
   },
   {
-    title: "Part of a Bigger Local SEO Picture",
-    body: "Your profile works best alongside the rest of your local presence. As a local SEO agency, we connect your Google Business Profile management with broader local SEO services, so your website, your listings, and your profile all reinforce each other. This combined approach is how small businesses dominate their local market.",
-    accent: "from-blue-500 to-indigo-500"
+    title: "Link Building and Authority",
+    body: "Google trusts websites that other trusted websites mention. We earn relevant local and industry links through directories, partnerships and content worth linking to. No spammy shortcuts that put your site at risk.",
+    accent: "from-blue-500 to-indigo-500",
   },
   {
     title: "Tracking the Results",
-    body: "We track the calls, direction requests, and clicks your profile generates, so you can see the real impact. This is about leads and customers, not just a tidy looking listing.",
-    accent: "from-violet-500 to-indigo-500"
-  }
+    body: "We track rankings, organic traffic, calls and form leads, and report them every month in plain English. You see what SEO is producing for your business, not a pile of vanity metrics.",
+    accent: "from-violet-500 to-indigo-500",
+  },
 ];
 
 const scrollToForm = () => {
-  document.getElementById("gbp-audit-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("seo-audit-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
-export default function GoogleBusinessProfilePage() {
+export default function SEOPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", business: "", address: "", situation: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", business: "", website: "", goal: "", message: "" });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -121,33 +159,32 @@ export default function GoogleBusinessProfilePage() {
   return (
     <>
       <Meta
-        title="SEO Services in Brampton, ON | SEO Agency | Cremsocial"
-        description="Looking for SEO services in Brampton, Ontario? Cremsocial helps businesses improve Google rankings, attract traffic, & generate more leads with proven SEO strategies."
-        canonical="https://www.cremsocial.com/seo-service-brampton"
+        title="SEO Services Brampton | Affordable SEO Agency | Cremsocial"
+        description="SEO services Brampton businesses can measure: technical fixes, content, local SEO and clear reporting from Cremsocial. Get your free SEO audit today."
+        canonical={PAGE_URL}
         schema={schema}
       />
       <div className="max-w-7xl mx-auto py-16 px-6">
 
-        {/* Badge */}
+        {/* 1. Hero */}
         <motion.div {...fade(0)} className="flex justify-center mb-6">
           <div
             className="px-4 py-2 rounded-full bg-indigo-100 border border-indigo-300 text-indigo-700 text-sm"
             style={{ fontFamily: "Oswald, sans-serif", fontWeight: 600 }}
           >
-            GOOGLE BUSINESS PROFILE
+            SEO SERVICES
           </div>
         </motion.div>
 
-        {/* H1 */}
         <motion.h1
           {...fade(0.05)}
           className="text-4xl md:text-5xl lg:text-6xl text-gray-900 tracking-tight leading-tight mb-4 text-center"
           style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
         >
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600">
-            Get Found
+            SEO Services Brampton
           </span>{" "}
-          When Local Customers Search
+          That Bring Real Traffic and Leads
         </motion.h1>
 
         <motion.p
@@ -155,10 +192,10 @@ export default function GoogleBusinessProfilePage() {
           className="text-center text-lg mb-10"
           style={{ fontFamily: "Playfair Display, serif", fontStyle: "italic", color: "#6366f1" }}
         >
-          More calls, more visits, more customers.
+          More rankings, more traffic, more leads.
         </motion.p>
 
-        {/* CTA 1 */}
+        {/* 2. Audit CTA banner */}
         <motion.div
           {...fade(0.12)}
           className="mb-10 rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-8 md:p-10 text-center text-white"
@@ -167,10 +204,10 @@ export default function GoogleBusinessProfilePage() {
             className="text-2xl md:text-3xl mb-3 tracking-tight"
             style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
           >
-            See How Your Profile Stacks Up
+            See Where Your Website Ranks
           </h2>
           <p className="text-white/85 mb-6 max-w-xl mx-auto">
-            Find out how your Google Business Profile compares to your local competitors and what is costing you customers. Get a free audit today.
+            Find out where your website shows up on Google, what is stopping it from ranking higher, and what to fix first. Get a free SEO audit today.
           </p>
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -179,11 +216,11 @@ export default function GoogleBusinessProfilePage() {
             className="px-8 py-3 rounded-full bg-white text-indigo-700 shadow-lg cursor-pointer"
             style={{ fontFamily: "Oswald, sans-serif", fontWeight: 600 }}
           >
-            Skip the BS, Get My Free Audit
+            Skip the BS, Get My Free SEO Audit
           </motion.button>
         </motion.div>
 
-        {/* Intro */}
+        {/* 3. Intro */}
         <motion.div
           {...fade(0.15)}
           className="mb-8 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-white/80 via-indigo-50/40 to-violet-50/40 backdrop-blur-sm p-8 md:p-10"
@@ -195,15 +232,18 @@ export default function GoogleBusinessProfilePage() {
               style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
             >
               Get Found When{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Local Customers Search</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Brampton Customers Search Google</span>
             </h2>
           </div>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            Every day, people in Brampton search Google for the exact services you offer. If your website is not on the first page, those customers go to a competitor without ever knowing you exist. Our SEO services Brampton businesses rely on fix that: we make your website faster, clearer and more relevant to Google, so it ranks for the searches that bring in paying customers.
+          </p>
           <p className="text-gray-700 leading-relaxed">
-            When someone nearby searches for what you offer, your Google Business Profile is often the first thing they see, before they ever reach your website. It shows your reviews, your hours, your photos, and your location, and it decides whether they call you or your competitor. With expert Google Business Profile optimization, Cremsocial turns that profile into one of your strongest sources of local leads. No fluff, just more calls, more visits, and more customers.
+            No fluff and no mystery. We tell you what is holding your website back, fix it, and show you the rankings, traffic and leads that come from it.
           </p>
         </motion.div>
 
-        {/* Why Your Profile Matters */}
+        {/* 4. Why it matters */}
         <motion.div
           {...fade(0.18)}
           className="mb-8 rounded-3xl border border-violet-200/60 bg-gradient-to-br from-white/80 via-violet-50/40 to-fuchsia-50/40 backdrop-blur-sm p-8 md:p-10"
@@ -214,19 +254,19 @@ export default function GoogleBusinessProfilePage() {
               className="text-2xl md:text-3xl text-gray-900 tracking-tight"
               style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
             >
-              Why Your Google Business Profile{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-600">Matters So Much</span>
+              Why SEO Matters So Much{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-600">for a Brampton Business</span>
             </h2>
           </div>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Think about how you find a local business. You search, you glance at the map results, you check the reviews and photos, and you pick. That entire decision often happens before anyone visits a website. Your Google Business Profile is the storefront for that moment, and if it is incomplete, outdated, or poorly optimized, you lose customers without ever knowing it.
+            Most people never scroll past the first page of Google. When someone searches for a plumber, a dentist or a restaurant in Brampton, the businesses at the top get the clicks, the calls and the customers. Everyone else is invisible, no matter how good their work is.
           </p>
           <p className="text-gray-700 leading-relaxed">
-            A strong profile does the opposite. Done with proper google maps seo, it builds instant trust, answers the questions customers care about, and pushes you up in the local map results where the most valuable searches happen. For many local businesses, an optimized profile is the single highest return marketing asset they own, and it is often the most neglected.
+            SEO puts you in front of people at the exact moment they are ready to buy. Unlike ads, that traffic does not stop when you stop paying. That is why, as a Brampton marketing company, we treat SEO as one of the best long-term investments a local business can make: it builds an asset that keeps bringing in leads month after month.
           </p>
         </motion.div>
 
-        {/* CTA 2 */}
+        {/* 5. CTA strip */}
         <motion.div
           {...fade(0.2)}
           className="mb-10 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-indigo-50/80 via-violet-50/60 to-white/80 backdrop-blur-sm p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
@@ -236,10 +276,10 @@ export default function GoogleBusinessProfilePage() {
               className="text-xl md:text-2xl text-gray-900 tracking-tight mb-1"
               style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
             >
-              Show Up When It Counts
+              Turn Searches Into Calls
             </h3>
             <p className="text-gray-600">
-              Be the business local customers find first. Let our google maps seo bring you more calls and visits.
+              Search engine optimization that brings more traffic to your website and more calls to your phone. Let us show you where to start.
             </p>
           </div>
           <motion.button
@@ -253,16 +293,16 @@ export default function GoogleBusinessProfilePage() {
           </motion.button>
         </motion.div>
 
-        {/* Stats Bar */}
+        {/* 6. Stats bar */}
         <motion.div
           {...fade(0.22)}
           className="mb-10 p-8 bg-gradient-to-r from-indigo-50 via-violet-50 to-fuchsia-50 rounded-2xl border border-indigo-200/50"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             {[
-              { stat: "50+", label: "Profiles Optimized", color: "text-indigo-600" },
-              { stat: "2x", label: "Average Profile Views", color: "text-violet-600" },
-              { stat: "More", label: "Calls, Walk-ins, Customers", color: "text-fuchsia-600" },
+              { stat: "Local", label: "Brampton-Based Team", color: "text-indigo-600" },
+              { stat: "Free", label: "SEO Audit to Start", color: "text-violet-600" },
+              { stat: "More", label: "Traffic, Calls, Leads", color: "text-fuchsia-600" },
             ].map((s, i) => (
               <div key={i}>
                 <div className={`text-3xl md:text-4xl font-bold mb-2 ${s.color}`} style={{ fontFamily: "Oswald, sans-serif" }}>
@@ -274,7 +314,7 @@ export default function GoogleBusinessProfilePage() {
           </div>
         </motion.div>
 
-        {/* Our GBP Management Services */}
+        {/* 7. Services grid */}
         <motion.div {...fade(0.24)} className="mb-10">
           <div className="text-center mb-8">
             <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full mx-auto mb-4" />
@@ -284,15 +324,15 @@ export default function GoogleBusinessProfilePage() {
             >
               OUR{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600">
-                GOOGLE BUSINESS PROFILE MANAGEMENT
+                SEO SERVICES IN BRAMPTON
               </span>
             </h2>
-            <p className="text-gray-600 mt-3 max-w-xl mx-auto">
-              Everything we do is focused on one outcome: putting your business in front of ready-to-buy local customers.
+            <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
+              As a Brampton SEO agency, everything we do has one goal: putting your website in front of customers who are ready to buy.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
-            {gbpServices.map((s, i) => (
+            {seoServices.map((s, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
@@ -307,13 +347,13 @@ export default function GoogleBusinessProfilePage() {
                 >
                   {s.title}
                 </h3>
-                <p className="text-gray-700 text-sm leading-relaxed">{s.body}</p>
+                <p className="text-gray-700 text-sm leading-relaxed">{withLink(s.body, s.link)}</p>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* What You Can Expect */}
+        {/* 8. What you can expect */}
         <motion.div
           {...fade(0.42)}
           className="mb-8 rounded-3xl border border-violet-200/60 bg-gradient-to-br from-white/80 via-violet-50/40 to-fuchsia-50/40 backdrop-blur-sm p-8 md:p-10"
@@ -329,14 +369,14 @@ export default function GoogleBusinessProfilePage() {
             </h2>
           </div>
           <p className="text-gray-700 leading-relaxed mb-4">
-            You can expect a profile that works for you instead of just sitting there. As we optimize, you should see more visibility in local searches, more interactions with your listing, and more of the calls and visits that turn into business. We report on the actions that matter, so you always know what your profile is producing.
+            You can expect a website that works harder for your business: faster pages, fewer technical errors, better rankings for the keywords your customers use, and more visitors who call, book or fill in a form. Every month you get a clear report showing your rankings, your traffic and the leads your website produced.
           </p>
           <p className="text-gray-700 leading-relaxed">
-            We are also honest about timelines, since some of the biggest gains come from consistency over time, especially with reviews and regular activity. As a local SEO agency, we keep your profile active, accurate, and optimized — not just set it and forget it.
+            We are also honest about timing. Google says SEO usually takes four months to a year to show its full results, so we focus on quick technical wins first while the bigger gains build. Our affordable SEO Brampton plans are built for small businesses that want steady, lasting growth, not overnight promises.
           </p>
         </motion.div>
 
-        {/* CTA 3 */}
+        {/* 9. CTA strip 2 */}
         <motion.div
           {...fade(0.44)}
           className="mb-10 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-indigo-50/80 via-violet-50/60 to-white/80 backdrop-blur-sm p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
@@ -346,10 +386,10 @@ export default function GoogleBusinessProfilePage() {
               className="text-xl md:text-2xl text-gray-900 tracking-tight mb-1"
               style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
             >
-              More Reviews, More Customers
+              More Rankings, More Customers
             </h3>
             <p className="text-gray-600">
-              A steady flow of genuine reviews builds trust and rankings. Book a call and we will set up a review strategy that works.
+              Higher rankings bring more visitors, and more visitors bring more customers. Book a call and we will map out your SEO plan.
             </p>
           </div>
           <motion.button
@@ -363,7 +403,7 @@ export default function GoogleBusinessProfilePage() {
           </motion.button>
         </motion.div>
 
-        {/* Why Choose Cremsocial */}
+        {/* 10. Why choose Cremsocial */}
         <motion.div
           {...fade(0.46)}
           className="mb-8 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-white/80 via-indigo-50/40 to-violet-50/40 backdrop-blur-sm p-8 md:p-10"
@@ -375,15 +415,19 @@ export default function GoogleBusinessProfilePage() {
               style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
             >
               Why Choose Cremsocial as Your{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Local SEO Company</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Brampton SEO Agency</span>
             </h2>
           </div>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            We are a Brampton-based team, so we know the local market and the searches your customers make. We do the work properly, without shortcuts that could get your website penalized, and we explain everything in plain English. No long contracts, no jargon-filled reports, and no promises of a guaranteed #1 ranking.
+          </p>
           <p className="text-gray-700 leading-relaxed">
-            We treat your profile like the lead generating asset it is. We keep it accurate, active, and optimized, and we focus on the outcomes that matter to a local business: calls, visits, and customers. No vanity metrics, no mystery, just a profile that quietly brings in business while you focus on running it. As a local SEO company that connects profile management to your broader local presence, we make sure everything works together.
+            Because we are a full-service marketing agency in Brampton, your SEO can work alongside{" "}
+            <Link to={ADS_PATH} className={linkClass}>paid ads</Link>, social media and your Google Business Profile. One team, one plan, and every channel pointed at the same goal: more customers for your business.
           </p>
         </motion.div>
 
-        {/* Conclusion */}
+        {/* 11. Closing statement */}
         <motion.div
           {...fade(0.48)}
           className="mb-10 rounded-3xl border border-indigo-100/60 bg-white/70 backdrop-blur-sm p-8 md:p-10"
@@ -392,11 +436,11 @@ export default function GoogleBusinessProfilePage() {
             className="text-gray-700 leading-relaxed text-lg"
             style={{ fontFamily: "Playfair Display, serif", fontStyle: "italic" }}
           >
-            Your Google Business Profile may be the most valuable marketing tool you are not using to its full potential. Optimized properly, it puts you in front of nearby customers at the exact moment they are ready to choose, and it keeps working day after day. If you want to turn your profile into a steady source of local leads, our Google Business Profile optimization can help. Get your free audit and see how much more your profile could be doing.
+            Your website should be your best salesperson, working around the clock to bring in new customers. If it is not showing up on Google, it is not doing that job. With the right SEO, your website can climb the rankings, attract steady traffic and turn visitors into leads. Get your free SEO audit and see how much more your website could be doing for your business.
           </p>
         </motion.div>
 
-        {/* FAQ */}
+        {/* 12. FAQ */}
         <motion.div
           {...fade(0.5)}
           className="mb-10 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-white/80 via-indigo-50/40 to-violet-50/40 backdrop-blur-sm p-8 md:p-10"
@@ -411,7 +455,7 @@ export default function GoogleBusinessProfilePage() {
             </span>
           </h2>
           <p className="text-gray-600 mb-8 text-sm">
-            Straight answers to the questions we hear most often about Google Business Profile optimization and management.
+            Straight answers to the questions we hear most often about SEO.
           </p>
           <div className="space-y-3">
             {faqs.map((faq, i) => (
@@ -442,7 +486,7 @@ export default function GoogleBusinessProfilePage() {
                       transition={{ duration: 0.3 }}
                     >
                       <p className="px-6 pb-5 text-gray-700 leading-relaxed border-t border-gray-100 pt-3 text-sm">
-                        {faq.answer}
+                        {withLink(faq.answer, faq.link)}
                       </p>
                     </motion.div>
                   )}
@@ -452,10 +496,10 @@ export default function GoogleBusinessProfilePage() {
           </div>
         </motion.div>
 
-        {/* Audit Form */}
+        {/* 13. Free audit form */}
         <motion.div
           {...fade(0.52)}
-          id="gbp-audit-form"
+          id="seo-audit-form"
           className="mb-10 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-white/80 via-indigo-50/40 to-violet-50/40 backdrop-blur-sm p-8 md:p-12 scroll-mt-24"
         >
           {submitted ? (
@@ -476,10 +520,10 @@ export default function GoogleBusinessProfilePage() {
                 className="text-2xl text-gray-900 mb-3"
                 style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
               >
-                Audit Request Received
+                SEO Audit Request Received
               </h3>
               <p className="text-gray-600 max-w-md mx-auto">
-                A real person will review your profile and get back to you with an honest audit of your local presence — no pressure, no pitch.
+                A real person will review your website and get back to you with an honest SEO audit — no pressure, no pitch.
               </p>
             </motion.div>
           ) : (
@@ -492,11 +536,11 @@ export default function GoogleBusinessProfilePage() {
                 >
                   Get Your Free{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600">
-                    Profile Audit
+                    SEO Audit
                   </span>
                 </h2>
                 <p className="text-gray-600 text-sm">
-                  Tell us about your business and we will show you exactly what your Google Business Profile is missing and what to fix first.
+                  Tell us about your business and we will show you what is holding your website back on Google and what to fix first.
                 </p>
               </div>
 
@@ -531,33 +575,34 @@ export default function GoogleBusinessProfilePage() {
                     className={inputClass}
                   />
                   <input
-                    name="address"
-                    type="text"
-                    placeholder="City / Service Area"
-                    value={form.address}
+                    name="website"
+                    type="url"
+                    required
+                    placeholder="Website URL (https://...)"
+                    value={form.website}
                     onChange={handleChange}
                     className={inputClass}
                   />
                 </div>
                 <select
-                  name="situation"
-                  value={form.situation}
+                  name="goal"
+                  value={form.goal}
                   onChange={handleChange}
                   className={inputClass}
-                  style={{ color: form.situation ? "#1f2937" : "#9ca3af" }}
+                  style={{ color: form.goal ? "#1f2937" : "#9ca3af" }}
                 >
-                  <option value="" disabled>What best describes your profile situation?</option>
-                  <option value="no-profile">No Google Business Profile yet</option>
-                  <option value="incomplete">Profile exists but incomplete</option>
-                  <option value="few-reviews">Profile set up but very few reviews</option>
-                  <option value="not-ranking">Not showing up in local map results</option>
-                  <option value="suspended">Profile suspended or has issues</option>
-                  <option value="optimize">Profile is live — want to improve rankings</option>
+                  <option value="" disabled>What best describes your website right now?</option>
+                  <option value="not-ranking">Not showing up on Google</option>
+                  <option value="low-traffic">Ranking, but getting very little traffic</option>
+                  <option value="no-leads">Getting traffic, but few calls or leads</option>
+                  <option value="new-site">New website that needs SEO from the start</option>
+                  <option value="dropped">Rankings dropped recently</option>
+                  <option value="unsure">Not sure — I just want an honest review</option>
                 </select>
                 <textarea
                   name="message"
                   rows={3}
-                  placeholder="Tell us a bit about your business, your location, and what you want more of — calls, walk-ins, bookings..."
+                  placeholder="Tell us about your business, the services you want to rank for, and what you want more of — calls, bookings, sales..."
                   value={form.message}
                   onChange={handleChange}
                   className={inputClass}
@@ -570,7 +615,7 @@ export default function GoogleBusinessProfilePage() {
                   className="w-full flex items-center justify-center gap-3 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg shadow-indigo-500/30 cursor-pointer"
                   style={{ fontFamily: "Oswald, sans-serif", fontWeight: 600 }}
                 >
-                  SEND MY PROFILE AUDIT REQUEST
+                  SEND MY SEO AUDIT REQUEST
                   <Send className="w-4 h-4" />
                 </motion.button>
                 <p className="text-center text-gray-500 text-xs">
@@ -581,7 +626,7 @@ export default function GoogleBusinessProfilePage() {
           )}
         </motion.div>
 
-        {/* CTA 4 Final Banner */}
+        {/* 14. Final CTA */}
         <motion.div
           {...fade(0.54)}
           className="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-8 md:p-12 text-center text-white"
@@ -590,10 +635,10 @@ export default function GoogleBusinessProfilePage() {
             className="text-3xl md:text-4xl tracking-tight mb-3"
             style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700 }}
           >
-            Turn Your Profile Into Leads
+            Turn Your Website Into Leads
           </h2>
           <p className="text-white/85 mb-8 max-w-xl mx-auto text-lg">
-            Join the local businesses getting found and getting calls with our local SEO services. Let us make your profile work harder.
+            Join the Brampton businesses getting found on Google with Cremsocial's SEO services. Let us make your website work harder.
           </p>
           <motion.button
             whileHover={{ scale: 1.05 }}

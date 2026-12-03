@@ -62,7 +62,7 @@ assert.ok(!/<a /.test(wordHtml), "a .docx paste has no links left to find");
 // ---- 3. Markers, lists, inline styling, raw-HTML passthrough --------------
 assert.strictEqual(toHtml("## Hi"), "<h2>Hi</h2>");
 assert.strictEqual(toHtml("- a\n- b"), "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>");
-assert.strictEqual(toHtml("**x** and [y](/seo-service-brampton)"), '<p><strong>x</strong> and <a href="/seo-service-brampton">y</a></p>');
+assert.strictEqual(toHtml("**x** and [y](/seo-services-brampton)"), '<p><strong>x</strong> and <a href="/seo-services-brampton">y</a></p>');
 assert.strictEqual(autoFormat("Conclusion\n\nText."), "## Conclusion\n\nText.");
 
 // a table from a .docx stays a table
@@ -71,7 +71,7 @@ const table = '<div class="overflow-x-auto">\n<table>\n<thead>\n<tr>\n<th>What t
 assert.strictEqual(toHtml(table), table);
 
 // blogData.ts-style HTML written by hand goes through untouched
-const raw = `<h2>Step 1</h2>\n<p>Read <a href="/seo-service-brampton">our SEO page</a> and spend 5 to 10 minutes.</p>`;
+const raw = `<h2>Step 1</h2>\n<p>Read <a href="/seo-services-brampton">our SEO page</a> and spend 5 to 10 minutes.</p>`;
 assert.strictEqual(toHtml(raw), raw);
 
 // bare URLs become links; cremsocial.com ones become internal; hrefs are never re-linked

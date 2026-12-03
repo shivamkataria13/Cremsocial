@@ -22,7 +22,7 @@ Beyond PPC, Cremsocial also runs full digital marketing campaigns, so businesses
 
 ### Their core services include:
 - **Google Ads & Paid Advertising** – Strategic Google Ads management and paid advertising across Google, Meta, TikTok, and Pinterest, designed to reach the right audience, generate qualified leads, and maximize measurable return on ad spend.
-- **SEO & Local SEO Services **– Data-driven [SEO services](https://www.cremsocial.com/seo-service-brampton) focused on site structure, keyword research, on-page SEO, technical optimization, and valuable content to improve organic rankings, increase visibility, and attract searches that convert into customers.
+- **SEO & Local SEO Services **– Data-driven [SEO services](https://www.cremsocial.com/seo-services-brampton) focused on site structure, keyword research, on-page SEO, technical optimization, and valuable content to improve organic rankings, increase visibility, and attract searches that convert into customers.
 - **Google Business Profile Optimization **– Professional [Google Business Profile optimization](https://www.cremsocial.com/google-maps-seo-brampton) to improve local search visibility, strengthen your presence in the Google Map Pack, and help nearby customers discover and contact your business.
 - **Social Media Marketing** – Results-focused [social media marketing services](https://www.cremsocial.com/social-media-marketing-agency-brampton) covering profile optimization, content strategy, content pillars, and consistent posting to increase engagement, website traffic, inquiries, replies, and DMs.
 

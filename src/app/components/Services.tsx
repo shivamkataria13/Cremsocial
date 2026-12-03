@@ -17,7 +17,7 @@ const services = [
     ],
     tagline: 'No mystical "SEO secrets." We show you exactly what we\'re changing and what it\'s supposed to do.',
     gradient: "from-purple-500 to-blue-500",
-    path: "/seo-service-brampton",
+    path: "/seo-services-brampton",
     ctaLabel: "Learn About Our SEO Services",
   },
   {

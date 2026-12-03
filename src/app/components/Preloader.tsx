@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { HeroDashboard } from "./HeroDashboard";
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -81,11 +82,12 @@ export function Preloader({ onComplete }: PreloaderProps) {
         {/* Step 2+: Headline Sequence */}
         {step >= 2 && (
            <motion.div 
-             className="relative flex flex-col items-center max-w-5xl w-full"
+             className="relative grid lg:grid-cols-2 gap-12 items-center max-w-7xl w-full"
              // EXIT: This entire container disappears INSTANTLY (duration: 0)
              // This swaps perfectly with the Hero text which appears instantly
              exit={{ opacity: 0, transition: { duration: 0 } }}
            >
+             <div className="flex flex-col items-center">
               {/* Invisible Spacer for Sparkles (matches Hero) */}
               <div className="h-5 mb-8 w-5 opacity-0"></div>
 
@@ -133,6 +135,12 @@ export function Preloader({ onComplete }: PreloaderProps) {
                     <div className="w-[200px]"></div>
                     <div className="w-[200px]"></div>
                  </div>
+              </div>
+             </div>
+
+              {/* Invisible copy of the hero dashboard, so the headline lands where the Hero puts it */}
+              <div className="hidden lg:block">
+                <HeroDashboard hidden />
               </div>
            </motion.div>
         )}

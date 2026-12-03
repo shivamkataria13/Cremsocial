@@ -206,7 +206,7 @@ const serviceTextBlocks = [
     title: "SEO That Brings Real Leads",
     body: "Our SEO and local SEO services get your business found by people who are ready to buy. We handle the technical work, the keywords, and the content so you climb the rankings and turn searches into customers, not just clicks.",
     accent: "from-indigo-500 to-violet-500",
-    path: "/seo-service-brampton",
+    path: "/seo-services-brampton",
   },
   {
     title: "Ads That Pay for Themselves",

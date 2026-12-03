@@ -2,6 +2,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { motion, useMotionValue, useScroll } from "motion/react";
 import { useEffect, useState, useCallback } from "react";
 import { useLocation, Link } from "react-router";
+import { HeroDashboard } from "./HeroDashboard";
 
 export function Hero() {
   const { scrollY } = useScroll();
@@ -104,11 +105,13 @@ export function Hero() {
   };
 
   return (
+    <>
     <section className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 overflow-hidden pt-16 md:pt-0 pb-20">
-      <motion.div 
-        className="max-w-5xl w-full relative z-10 flex flex-col items-center mt-[-60px]"
+      <motion.div
+        className="max-w-7xl w-full relative z-10 grid lg:grid-cols-2 gap-12 items-center mt-[-60px]"
         style={{ y, opacity }}
       >
+        <div className="flex flex-col items-center">
         <motion.div 
           className="flex items-center justify-center gap-2 mb-4"
           initial="hidden"
@@ -210,27 +213,23 @@ export function Hero() {
             </motion.a>
           </motion.div>
         </motion.div>
-      </motion.div>
+        </div>
 
-      {/* Scroll indicator */}
-      <motion.div 
-        className="absolute bottom-6 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-      >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="w-5 h-8 border-2 border-indigo-400 rounded-full flex justify-center pt-1.5"
+          className="hidden lg:block"
+          initial="hidden"
+          animate={startReveal ? "visible" : "hidden"}
+          variants={contentVariants}
         >
-          <motion.div 
-            className="w-1 h-1 bg-indigo-500 rounded-full"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
+          <HeroDashboard />
         </motion.div>
       </motion.div>
     </section>
+
+    {/* On small screens the dashboard sits below the hero, so the headline stays centred for the intro */}
+    <div className="lg:hidden px-6 pb-12">
+      <HeroDashboard />
+    </div>
+    </>
   );
 }

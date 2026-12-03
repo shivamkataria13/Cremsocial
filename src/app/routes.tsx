@@ -42,7 +42,7 @@ export const router = createBrowserRouter([
         Component: ServicesPage,
       },
       {
-        path: "seo-service-brampton",
+        path: "seo-services-brampton",
         Component: SEOPage,
       },
       {
